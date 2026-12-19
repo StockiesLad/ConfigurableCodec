@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 4.4)
+project(ConfigurableCodec)
+
+set(CMAKE_CXX_STANDARD 20)
+
+add_executable(ConfigurableCodec main.cpp
+        ConfigurableCodec.cpp
+        ConfigurableCodec.h
+        serialisation/Serialiser.cpp
+        serialisation/Serialiser.h
+        compression/Compressor.h
+        signature/Signer.cpp
+        signature/Signer.h
+        encryption/Encrypter.cpp
+        encryption/Encrypter.h
+        packet/Pizzafier.cpp
+        packet/Pizzafier.h
+        transmission/Transmitter.cpp
+        transmission/Transmitter.h
+)
