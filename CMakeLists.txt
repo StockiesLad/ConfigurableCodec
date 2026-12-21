@@ -7,14 +7,16 @@ add_executable(ConfigurableCodec main.cpp
         ConfigurableCodec.cpp
         ConfigurableCodec.h
         serialisation/Serialiser.cpp
-        serialisation/Serialiser.h
+        serialisation/Serialisation.h
         compression/Compressor.h
         signature/Signer.cpp
         signature/Signer.h
-        encryption/Encrypter.cpp
-        encryption/Encrypter.h
+        cipher/Encrypter.cpp
+        cipher/Cipher.h
         packet/Pizzafier.cpp
         packet/Pizzafier.h
         transmission/Transmitter.cpp
         transmission/Transmitter.h
+        parity/Parity.cpp
+        parity/Parity.h
 )

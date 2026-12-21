@@ -18,6 +18,9 @@ public:
 
     virtual std::byte *compress(std::byte *raw_data);
 
+    virtual std::byte *decompress(std::byte *raw_data);
+
+
     virtual float *countSymbolProbabilities();
 
     // Measured in Bits/Symbol

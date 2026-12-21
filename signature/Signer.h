@@ -11,6 +11,8 @@ public:
     virtual ~Signer() = default;
 
     virtual std::byte *sign(std::byte *data);
+
+    virtual bool *check_signature(std::byte *signature, std::byte *data);
 };
 
 

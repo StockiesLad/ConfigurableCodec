@@ -6,11 +6,13 @@
 #define CONFIGURABLECODEC_ENCRYPTER_H
 
 
-class Encrypter {
+class Cipher {
 public:
-    virtual ~Encrypter() = default;
+    virtual ~Cipher() = default;
 
     virtual std::byte *encrypt(std::byte *data);
+
+    virtual std::byte *decrypt(std::byte *data);
 };
 
 
