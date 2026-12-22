@@ -4,19 +4,21 @@
 
 #ifndef CONFIGURABLECODEC_ERRORCONTROLLER_H
 #define CONFIGURABLECODEC_ERRORCONTROLLER_H
-#include <cstddef>
+#include <cstdint>
+#include <vector>
 
+using namespace std;
 
 class Parity {
 public:
     virtual ~Parity() = default;
 
-    virtual std::byte *add_parity(std::byte *data);
+    virtual vector<uint8_t> add_parity(vector<uint8_t> data);
 
     // Only returns false if there are unfixable errors.
-    virtual bool check_parity(std::byte *data);
+    virtual bool check_parity(vector<uint8_t> data);
 
-    virtual std::byte *remove_parity(std::byte *data);
+    virtual vector<uint8_t> remove_parity(vector<uint8_t> data);
 };
 
 

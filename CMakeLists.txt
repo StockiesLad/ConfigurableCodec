@@ -6,7 +6,6 @@ set(CMAKE_CXX_STANDARD 20)
 add_executable(ConfigurableCodec main.cpp
         ConfigurableCodec.cpp
         ConfigurableCodec.h
-        serialisation/Serialiser.cpp
         serialisation/Serialisation.h
         compression/Compressor.h
         signature/Signer.cpp
@@ -19,4 +18,7 @@ add_executable(ConfigurableCodec main.cpp
         transmission/Transmitter.h
         parity/Parity.cpp
         parity/Parity.h
+        serialisation/ByteSource.h
+        serialisation/DataSource.h
+        compression/ByteHuffmanCompressor.h
 )

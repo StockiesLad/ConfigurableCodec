@@ -10,19 +10,19 @@ class Pizzafier {
 public:
     virtual ~Pizzafier();
 
-    virtual u_int16_t count_potential_slices(std::byte *data);
+    virtual u_int16_t count_potential_slices(vector<uint8_t> data);
 
-    virtual std::byte **write_slices(std::byte *data);
+    virtual vector<vector<uint8_t>> write_slices(vector<uint8_t> data);
 
-    virtual std::byte *write_header(std::byte **packets, std::byte *signature);
+    virtual vector<uint8_t> write_header(vector<vector<uint8_t>> packets, vector<uint8_t> signature);
 
-    virtual bool check_integrity(std::byte **packets);
+    virtual bool check_integrity(vector<vector<uint8_t>> packets);
 
-    virtual std::byte *reduce(std::byte **packets);
+    virtual vector<uint8_t> reduce(vector<vector<uint8_t>> packets);
 
-    virtual std::byte *get_header(std::byte **packets);
+    virtual vector<uint8_t> get_header(vector<vector<uint8_t>> packets);
 
-    virtual std::byte *get_signature(std::byte *header);
+    virtual vector<uint8_t> get_signature(vector<uint8_t> header);
 };
 
 

@@ -23,7 +23,7 @@ enum stage {
     ERROR_CODING,
     ERROR_HANDLING,
     SENDING,
-    RECEIVING
+    RECEIVING,
     COMPLETE
 };
 
@@ -40,28 +40,28 @@ public:
     Transmitter transmitter_;
 
     void code() {
-        std::byte *serialised_data = serialiser_.serialise();
+        const vector<uint8_t> serialised_data = serialiser_.serialise();
 
-        std::byte *compressed_data = serialised_data;
+        vector<uint8_t> compressed_data = serialised_data;
 
         for (int i = 0; i < number_of_compressors; i++) {
             Compressor compressor = compressors_[i];
             compressed_data = compressor.compress(compressed_data);
         }
 
-        std::byte *signature = signer_.sign(compressed_data);
+        vector<uint8_t> signature = signer_.sign(compressed_data);
 
-        std::byte *encrypted_data = compressed_data;
+        vector<uint8_t> encrypted_data = compressed_data;
 
         for (int i = 0; i < number_of_ciphers; i++) {
             Cipher cipher = ciphers_[i];
             encrypted_data = cipher.encrypt(encrypted_data);
         }
 
-        std::byte *channel_data = parity_.add_parity(encrypted_data);
+        vector<uint8_t> channel_data = parity_.add_parity(encrypted_data);
 
-        std::byte **packets = pizzafier_.write_slices(channel_data);
-        std::byte *header = pizzafier_.write_header(packets, signature);
+        vector<vector<uint8_t>> packets = pizzafier_.write_slices(channel_data);
+        vector<uint8_t> header = pizzafier_.write_header(packets, signature);
 
         transmitter_.send(header);
 
@@ -70,12 +70,12 @@ public:
         }
     }
 
-    enum stage decode(std::byte **packets) {
+    enum stage decode(const vector<vector<uint8_t>>& packets) {
         if (!pizzafier_.check_integrity(packets)) {
             return RECEIVING;
         }
 
-        std::byte *channel_data = pizzafier_.reduce(packets);
+        vector<uint8_t> channel_data = pizzafier_.reduce(packets);
 
         if (!signer_.check_signature(pizzafier_.get_signature(pizzafier_.get_header(packets)), channel_data)) {
             return SIGNING;
@@ -85,23 +85,23 @@ public:
             return ERROR_HANDLING;
         }
 
-        std::byte *encrypted_data = parity_.remove_parity(channel_data);
+        vector<uint8_t> encrypted_data = parity_.remove_parity(channel_data);
 
-        std::byte *decrypted_data = encrypted_data;
+        vector<uint8_t> decrypted_data = encrypted_data;
 
         for (int i = number_of_ciphers; i > 0; i--) {
             Cipher cipher = ciphers_[i];
             decrypted_data = cipher.decrypt(decrypted_data);
         }
 
-        std::byte *decompressed_data = decrypted_data;
+        vector<uint8_t> decompressed_data = decrypted_data;
 
         for (int i = number_of_compressors; i > 0; i--) {
             Compressor compressor = compressors_[i];
             decompressed_data = compressor.decompress(decompressed_data);
         }
 
-        serialiser_.deserialise();
+        serialiser_.deserialise(decompressed_data);
 
         return COMPLETE;
     }

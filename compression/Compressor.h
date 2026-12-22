@@ -5,25 +5,23 @@
 #ifndef CONFIGURABLECODEC_COMPRESSOR_H
 #define CONFIGURABLECODEC_COMPRESSOR_H
 #include <algorithm>
+#include <vector>
 
 
 class Compressor {
 public:
     virtual ~Compressor() = default;
 
-    std::byte *data;
-    explicit Compressor(std::byte *data) {
+    std::vector<u_int8_t> data;
+    explicit Compressor(const std::vector<u_int8_t> &data) {
         this->data = data;
     }
 
-    virtual std::byte *compress(std::byte *raw_data);
+    virtual std::vector<u_int8_t> compress(const std::vector<u_int8_t> &raw_data);
 
-    virtual std::byte *decompress(std::byte *raw_data);
+    virtual std::vector<u_int8_t> decompress(const std::vector<u_int8_t> &raw_data);
 
-
-    virtual float *countSymbolProbabilities();
-
-    // Measured in Bits/Symbol
+    // Measured in Bytes/Symbol
     virtual int64_t calculateEntropy();
 
     virtual u_long getCurrentSize();

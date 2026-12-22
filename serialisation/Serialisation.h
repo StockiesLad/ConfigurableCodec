@@ -4,18 +4,20 @@
 
 #ifndef CONFIGURABLECODEC_SERIALISER_H
 #define CONFIGURABLECODEC_SERIALISER_H
-#include <cstddef>
+#include <cstdint>
+
+using namespace std;
 
 // Provides the data for a codec. This can be from any source. And of any type.
 class Serialisation {
 public:
     virtual ~Serialisation() = default;
 
-    virtual std::byte *serialise();
+    virtual vector<uint8_t> serialise();
 
     // The returning data must be sent somewhere else.
     // Nobody knows what data is being serialised/deserialised.
-    virtual void *deserialise();
+    virtual void deserialise(vector<uint8_t>data);
 
 };
 

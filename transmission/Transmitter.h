@@ -11,9 +11,9 @@ class Transmitter {
 public:
     virtual ~Transmitter();
 
-    virtual void send(std::byte *packets);
+    virtual void send(vector<uint8_t> packets);
 
-    virtual void listen(std::function<std::byte *()> consumer);
+    virtual void listen(function<vector<uint8_t> ()> consumer);
 };
 
 
