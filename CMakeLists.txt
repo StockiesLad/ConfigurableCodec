@@ -18,7 +18,7 @@ add_executable(ConfigurableCodec src/main.cpp
         src/parity/Parity.h
         src/serialisation/ByteSource.h
         src/serialisation/DataSource.h
-        src/compression/ByteHuffmanCompressor.h
+        src/compression/ByteStandardHuffmanCompressor.h
         src/compression/CompressionUtils.cpp
         src/test/TestableTransform.h
         src/transmission/LocalTransmitter.h

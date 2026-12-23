@@ -37,8 +37,9 @@ struct BitSymbol {
         return byte.to_ulong();
     }
 };
-
-class ByteHuffmanCompressor : Compressor {
+// Todo: seperate table probabilites to compression class.
+// Todo: add stop symbol
+class ByteStandardHuffmanCompressor : Compressor {
     // TODO: Review to ensure it actually follows correct path.
     // TODO: Write tests
     static BitSymbol find(
@@ -108,7 +109,7 @@ class ByteHuffmanCompressor : Compressor {
     }
 
 public:
-    explicit ByteHuffmanCompressor(const vector<uint8_t>& data)
+    explicit ByteStandardHuffmanCompressor(const vector<uint8_t>& data)
         : Compressor(data) {
     }
 
