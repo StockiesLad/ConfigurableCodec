@@ -10,18 +10,18 @@
 template <typename T>
 
 class DataSource : public Serialisation {
-    T *data = nullptr;
+    vector<T> data;
 
 public:
-    explicit DataSource(T *data) {
+    explicit DataSource(vector<T> data) {
         this->data = data;
     }
 
-    T *getData() {
+    vector<T> getData() {
         return data;
     }
 
-    void setData(T *newData) {
+    void setData(vector<T> newData) {
         this->data = newData;
     }
 };

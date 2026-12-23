@@ -8,7 +8,6 @@
 #include <bitset>
 #include <cstdint>
 #include <map>
-#include <optional>
 #include <set>
 #include <vector>
 
@@ -42,7 +41,11 @@ struct BitSymbol {
 class ByteHuffmanCompressor : Compressor {
     // TODO: Review to ensure it actually follows correct path.
     // TODO: Write tests
-    static BitSymbol find(const vector<vector<pair<double, int16_t>>> &graph, pair<double, int16_t> current, uint16_t byte) {
+    static BitSymbol find(
+        const vector<vector<pair<double, int16_t>>>& graph,
+        const pair<double, int16_t>& current,
+        const uint16_t byte
+    ) {
         int step = 0;
 
         while (current.second != graph[step][2].second) {
@@ -96,6 +99,7 @@ class ByteHuffmanCompressor : Compressor {
             step++;
         }
 
+        //Todo: Vectorise
         for (uint8_t i = 0; i < 256; i++) {
             table[i] = find(graph, graph[step][2], i);
         }
@@ -150,6 +154,14 @@ public:
     }
 
     vector<uint8_t> decompress(const vector<uint8_t> &raw_data) override {
+    }
+
+protected:
+    vector<pair<vector<uint8_t>, vector<uint8_t>>> getTests() override {
+        return {
+            { {1, 2, 3, 4, 5}, {0b0'10'110'111, 0b0'11110'11, 0b1110'1111, 0b110}},
+
+        };
     }
 };
 

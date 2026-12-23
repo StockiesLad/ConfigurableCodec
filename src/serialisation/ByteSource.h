@@ -9,7 +9,7 @@
 
 #include "DataSource.h"
 
-using namespace std
+using namespace std;
 
 /**
  *  This doesn't generalise. Data type is just bytes so no serialisation
@@ -17,15 +17,14 @@ using namespace std
  */
 class ByteSource : DataSource<uint8_t> {
 public:
-    explicit ByteSource(uint8_t *data)
-        : DataSource(data) {
-    }
+    explicit ByteSource(const vector<uint8_t>& data)
+        : DataSource(data) {}
 
-    uint8_t *serialise() override {
+    vector<uint8_t> serialise() override {
         return getData();
     }
 
-    void deserialise(uint8_t *data) override {
+    void deserialise(vector<uint8_t> data) override {
         this->setData(data);
     }
 };

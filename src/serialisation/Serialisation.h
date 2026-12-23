@@ -5,6 +5,7 @@
 #ifndef CONFIGURABLECODEC_SERIALISER_H
 #define CONFIGURABLECODEC_SERIALISER_H
 #include <cstdint>
+#include <vector>
 
 using namespace std;
 
